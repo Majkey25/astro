@@ -21,6 +21,8 @@ autoInstallPeers: false
 dedupePeers: true
 
 overrides:
+  'css-what@<8.1.0': '8.1.0'
+  'domutils@<4.1.0': '4.1.2'
   # If a dependency has a peer dependency on `@types/node` and the version range accepts `22`,
   # we force it to resolve to `^22.19.0`. This helps reduce the number of duplicate packages
   # in `node_modules/`.
@@ -127,3 +129,7 @@ allowBuilds:
   protobufjs: false
   sharp: false
   workerd: false
+
+patchedDependencies:
+  # Older selector engines still read node predicates from domutils.
+  domutils@4.1.2: patches/domutils@4.1.2.patch
